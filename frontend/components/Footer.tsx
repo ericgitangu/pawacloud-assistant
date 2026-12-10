@@ -25,7 +25,7 @@ const links = [
   },
   {
     label: "BSD Engine",
-    href: "https://bsd-engine-web.fly.dev",
+    href: "https://bsd-engine-web.vercel.app",
     icon: "https://cdn.simpleicons.org/rust/DEA584",
   },
   {

@@ -19,8 +19,8 @@ GitHub achievements without performative grinding.
 - Plan (one-shot, included in this run):
 
 ```bash
-ISSUE_NUM=$(gh issue create --title "Track: deploy parity (cloud run + fly.io)" \
-  --body "Tracking parity between Cloud Run (africa-south1) and Fly.io (JNB) — env-var alignment, region failover, billing visibility." \
+ISSUE_NUM=$(gh issue create --title "Track: deploy parity (cloud run + vercel)" \
+  --body "Tracking parity between Cloud Run (africa-south1) and Vercel — env-var alignment, region failover, billing visibility." \
   | tail -1 | sed 's:.*/::')
 sleep 8
 gh issue close "$ISSUE_NUM" --comment "Captured. Tracking separately."
