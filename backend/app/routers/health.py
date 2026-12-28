@@ -69,6 +69,19 @@ async def infra_check():
 @router.get("/health/llm", summary="Test Gemini connectivity", tags=["Health"])
 async def llm_health():
     """Minimal generation to verify the API key works. Only call from status page."""
+    # Public route: at most one paid generation per five minutes per process.
+    global _llm_cache
+    if _llm_cache and time.monotonic() - _llm_cache[0] < 300:
+        return _llm_cache[1]
+    result = await _probe_llm()
+    _llm_cache = (time.monotonic(), result)
+    return result
+
+
+_llm_cache: tuple[float, dict] | None = None
+
+
+async def _probe_llm() -> dict:
     settings = get_settings()
 
     if not settings.GEMINI_API_KEY:

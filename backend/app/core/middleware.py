@@ -15,6 +15,7 @@ _SECURE_COOKIES = bool(os.environ.get("FLY_APP_NAME") or os.environ.get("K_SERVI
 _SAMESITE = "none" if _SECURE_COOKIES else "lax"
 
 SESSION_COOKIE = "pawacloud_sid"
+# Read by the frontend for route gating only. Never proof of identity here.
 AUTH_FLAG_COOKIE = "pawacloud_auth"
 
 
@@ -32,8 +33,6 @@ class SessionMiddleware(BaseHTTPMiddleware):
             if cookie_sid:
                 session_id = cookie_sid
                 user = await self._load_from_redis(cookie_sid)
-                if not user and AUTH_FLAG_COOKIE in request.cookies:
-                    user = {"authenticated": True, "name": "", "email": ""}
 
         if not session_id:
             session_id = str(uuid4())

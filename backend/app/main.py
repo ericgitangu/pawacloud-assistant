@@ -9,6 +9,7 @@ from fastapi.responses import HTMLResponse
 
 from app.core.config import get_settings
 from app.core.database import close_db, init_db
+from app.core.guard import SpendGuardMiddleware
 from app.core.middleware import SessionMiddleware
 from app.routers import auth, chat, documents, health
 from app.services.text_processing import RUST_AVAILABLE
@@ -46,6 +47,10 @@ app = FastAPI(
     ],
     swagger_ui_parameters={"defaultModelsExpandDepth": -1},
 )
+
+# Added first, so it runs last: it needs the session, and its refusals still get
+# CORS headers.
+app.add_middleware(SpendGuardMiddleware)
 
 # CORS — assessment spec says disregard security
 app.add_middleware(
