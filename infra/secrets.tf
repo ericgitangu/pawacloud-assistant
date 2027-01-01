@@ -5,9 +5,14 @@
 # requires a terraform run and never puts the plaintext into tfvars or state.
 # Terraform therefore READS them as data sources rather than managing them.
 #
-# Rotation is a one-liner, no apply needed:
-#   printf '%s' 'NEW_VALUE' | gcloud secrets versions add database-url \
-#     --project=<project> --data-file=-
+# Rotation is one command, no apply needed. It starts a new revision, runs your
+# check, and only then destroys the superseded version (which stops its bill):
+#   printf '%s' 'NEW_VALUE' | scripts/gcp/rotate-secret.sh database-url \
+#     --project <project> --roll "$SERVICE:africa-south1" \
+#     --verify 'COMMAND that fails if the new value does not work'
+# For gemini-api-key that check is (the route answers 200 even when degraded):
+#   --verify 'curl -fsS <service url>/health/llm | jq -e ".status == \"operational\""'
+# `/health` alone uses no secret; pick a check that does.
 # Cloud Run reads version "latest", so a new revision picks it up automatically.
 #
 # To add a NEW secret: create it with gcloud first, then add a data source here
