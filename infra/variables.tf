@@ -3,7 +3,7 @@
 # into Cloud Run. Those values now live in Secret Manager and are read via
 # data sources (see secrets.tf), so plaintext never reaches tfvars or state.
 # The declarations are kept so existing terraform.tfvars files keep parsing;
-# setting them has no effect. Rotate with `gcloud secrets versions add` instead.
+# setting them has no effect. Rotate with scripts/gcp/rotate-secret.sh instead.
 
 variable "project_id" {
   description = "GCP project ID"
@@ -67,4 +67,10 @@ variable "oauth_redirect_uri" {
   description = "OAuth callback URL on the backend"
   type        = string
   default     = ""
+}
+
+variable "cleanup_policy_dry_run" {
+  description = "true: Artifact Registry only logs what the cleanup policy would delete."
+  type        = bool
+  default     = true
 }

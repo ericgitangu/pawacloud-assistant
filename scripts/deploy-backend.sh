@@ -30,4 +30,7 @@ gcloud run deploy "$SERVICE" \
   --max-instances 2 \
   --service-account "$RUNTIME_SA"
 
+# Keep the image now serving out of the Artifact Registry cleanup.
+bash scripts/gcp/pin-live-images.sh --project "$PROJECT"
+
 echo "==> Backend deployed to Cloud Run"

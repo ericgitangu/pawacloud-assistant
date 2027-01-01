@@ -8,8 +8,9 @@ google_client_id = "xxx.apps.googleusercontent.com" # public identifier, not a s
 #
 #   printf '%s' 'VALUE' | gcloud secrets create gemini-api-key \
 #     --project=pawacloud-assessment --replication-policy=automatic --data-file=-
-#   printf '%s' 'NEW_VALUE' | gcloud secrets versions add gemini-api-key \
-#     --project=pawacloud-assessment --data-file=-
+#   printf '%s' 'NEW_VALUE' | scripts/gcp/rotate-secret.sh gemini-api-key \
+#     --project pawacloud-assessment --roll "$SERVICE:africa-south1" \
+#     --verify 'COMMAND that fails if the new value does not work'
 #
 # The variables still exist (see variables.tf) but are unwired; setting them
 # here has no effect on the deployed service.
